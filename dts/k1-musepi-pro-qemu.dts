@@ -1,0 +1,108 @@
+// SPDX-License-Identifier: (GPL-2.0 OR MIT)
+/* QEMU MusePi Pro subset; based on Linux 7.3.7 K1 device-tree bindings. */
+/dts-v1/;
+/ {
+    #address-cells = <2>; #size-cells = <2>;
+    model = "SpacemiT MusePi Pro";
+    compatible = "spacemit,musepi-pro", "spacemit,k1";
+    aliases { serial0 = &uart0; };
+    chosen { stdout-path = "serial0:115200n8"; };
+    memory@0 { device_type = "memory"; reg = <0 0 0 0x80000000 1 0 1 0x80000000>; };
+    cpus {
+        #address-cells = <1>; #size-cells = <0>;
+        timebase-frequency = <24000000>;
+        cpu0: cpu@0 {
+            compatible = "riscv"; device_type = "cpu"; reg = <0>;
+            status = "okay"; riscv,isa = "rv64imafdc_zicsr_zifencei";
+            mmu-type = "riscv,sv39";
+            cpu0_intc: interrupt-controller {
+                compatible = "riscv,cpu-intc"; interrupt-controller;
+                #interrupt-cells = <1>; #address-cells = <0>;
+            };
+        };
+        cpu1: cpu@1 {
+            compatible = "riscv"; device_type = "cpu"; reg = <1>;
+            status = "okay"; riscv,isa = "rv64imafdc_zicsr_zifencei";
+            mmu-type = "riscv,sv39";
+            cpu1_intc: interrupt-controller {
+                compatible = "riscv,cpu-intc"; interrupt-controller;
+                #interrupt-cells = <1>; #address-cells = <0>;
+            };
+        };
+        cpu2: cpu@2 {
+            compatible = "riscv"; device_type = "cpu"; reg = <2>;
+            status = "okay"; riscv,isa = "rv64imafdc_zicsr_zifencei";
+            mmu-type = "riscv,sv39";
+            cpu2_intc: interrupt-controller {
+                compatible = "riscv,cpu-intc"; interrupt-controller;
+                #interrupt-cells = <1>; #address-cells = <0>;
+            };
+        };
+        cpu3: cpu@3 {
+            compatible = "riscv"; device_type = "cpu"; reg = <3>;
+            status = "okay"; riscv,isa = "rv64imafdc_zicsr_zifencei";
+            mmu-type = "riscv,sv39";
+            cpu3_intc: interrupt-controller {
+                compatible = "riscv,cpu-intc"; interrupt-controller;
+                #interrupt-cells = <1>; #address-cells = <0>;
+            };
+        };
+        cpu4: cpu@4 {
+            compatible = "riscv"; device_type = "cpu"; reg = <4>;
+            status = "okay"; riscv,isa = "rv64imafdc_zicsr_zifencei";
+            mmu-type = "riscv,sv39";
+            cpu4_intc: interrupt-controller {
+                compatible = "riscv,cpu-intc"; interrupt-controller;
+                #interrupt-cells = <1>; #address-cells = <0>;
+            };
+        };
+        cpu5: cpu@5 {
+            compatible = "riscv"; device_type = "cpu"; reg = <5>;
+            status = "okay"; riscv,isa = "rv64imafdc_zicsr_zifencei";
+            mmu-type = "riscv,sv39";
+            cpu5_intc: interrupt-controller {
+                compatible = "riscv,cpu-intc"; interrupt-controller;
+                #interrupt-cells = <1>; #address-cells = <0>;
+            };
+        };
+        cpu6: cpu@6 {
+            compatible = "riscv"; device_type = "cpu"; reg = <6>;
+            status = "okay"; riscv,isa = "rv64imafdc_zicsr_zifencei";
+            mmu-type = "riscv,sv39";
+            cpu6_intc: interrupt-controller {
+                compatible = "riscv,cpu-intc"; interrupt-controller;
+                #interrupt-cells = <1>; #address-cells = <0>;
+            };
+        };
+        cpu7: cpu@7 {
+            compatible = "riscv"; device_type = "cpu"; reg = <7>;
+            status = "okay"; riscv,isa = "rv64imafdc_zicsr_zifencei";
+            mmu-type = "riscv,sv39";
+            cpu7_intc: interrupt-controller {
+                compatible = "riscv,cpu-intc"; interrupt-controller;
+                #interrupt-cells = <1>; #address-cells = <0>;
+            };
+        };
+    };
+    soc {
+        compatible = "simple-bus"; #address-cells = <2>; #size-cells = <2>; ranges;
+        interrupt-parent = <&plic>;
+        plic: interrupt-controller@e0000000 {
+            compatible = "spacemit,k1-plic", "sifive,plic-1.0.0";
+            reg = <0 0xe0000000 0 0x4000000>;
+            interrupt-controller; #interrupt-cells = <1>; #address-cells = <0>;
+            riscv,ndev = <159>;
+            interrupts-extended = <&cpu0_intc 11 &cpu0_intc 9 &cpu1_intc 11 &cpu1_intc 9 &cpu2_intc 11 &cpu2_intc 9 &cpu3_intc 11 &cpu3_intc 9 &cpu4_intc 11 &cpu4_intc 9 &cpu5_intc 11 &cpu5_intc 9 &cpu6_intc 11 &cpu6_intc 9 &cpu7_intc 11 &cpu7_intc 9>;
+        };
+        timer@e4000000 {
+            compatible = "spacemit,k1-clint", "sifive,clint0";
+            reg = <0 0xe4000000 0 0x10000>;
+            interrupts-extended = <&cpu0_intc 3 &cpu0_intc 7 &cpu1_intc 3 &cpu1_intc 7 &cpu2_intc 3 &cpu2_intc 7 &cpu3_intc 3 &cpu3_intc 7 &cpu4_intc 3 &cpu4_intc 7 &cpu5_intc 3 &cpu5_intc 7 &cpu6_intc 3 &cpu6_intc 7 &cpu7_intc 3 &cpu7_intc 7>;
+        };
+        uart0: serial@d4017000 {
+            compatible = "ns16550a"; reg = <0 0xd4017000 0 0x100>;
+            interrupts = <42>; reg-shift = <2>; reg-io-width = <4>;
+            clock-frequency = <1843200>; status = "okay";
+        };
+    };
+};

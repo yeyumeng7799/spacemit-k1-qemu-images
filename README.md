@@ -52,3 +52,10 @@ QEMU's `tests/functional/riscv64/test_spacemit_k1.py` names this repository's
 `k1-musepi-pro-v1` Release URLs and checks the four hashes before booting.
 GitHub CI can therefore fetch the images directly from this repository when
 the release is published and the QEMU test is run.
+
+## QEMU-specific K1 device tree
+
+The source `dts/k1-musepi-pro-qemu.dts` describes the modeled K1 subset.
+Build it with `dtc -I dts -O dtb -o k1-musepi-pro-qemu.dtb dts/k1-musepi-pro-qemu.dts`.
+The expected SHA256 is `3dc806916fc89b94ff4ed8e286fc2bc46a329253f177dfdc48248c2d15b4f293`.
+This fixture is intended for the QEMU model, not a physical board.
