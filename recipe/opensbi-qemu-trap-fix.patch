@@ -1,0 +1,17 @@
+diff --git a/lib/sbi/sbi_emulate_ldst.c b/lib/sbi/sbi_emulate_ldst.c
+index e593624..dc539e1 100644
+--- a/lib/sbi/sbi_emulate_ldst.c
++++ b/lib/sbi/sbi_emulate_ldst.c
+@@ -22,10 +22,8 @@ static int decode_insn(ulong tinst, struct sbi_trap_regs *regs,
+ 		*out_insn_len = (tinst & 0x2) ? INSN_LEN(*out_insn) : 2;
+ 	} else {
+ 		*out_insn = sbi_get_insn(regs->mepc, &uptrap);
+-		if (uptrap.cause) {
+-			uptrap.epc = regs->mepc;
+-			return sbi_trap_redirect(regs, &uptrap);
+-		}
++		if (uptrap.cause)
++			return SBI_ETRAP;
+ 		*out_insn_len = INSN_LEN(*out_insn);
+ 	}
+ 	return 0;
